@@ -1,0 +1,16 @@
+<h1 class="text-3xl font-bold text-gray-900 mb-6">Musical Works</h1>
+
+@if (store.isLoading()) {
+<div class="flex items-center justify-center py-8">
+  <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
+</div>
+} @else {
+<div class="flex flex-col space-y-4">
+  @for (work of store.musicalWorks(); track work.id) {
+  <app-musical-work-card [work]="work">
+    <a [routerLink]="['/musical-works', work.id]" class="text-gray-700 underline">
+      Details</a>
+  </app-musical-work-card>
+  }
+</div>
+}

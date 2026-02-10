@@ -1,0 +1,10 @@
+<p class="mb-6">
+  <a routerLink="/" class="text-gray-700 underline">&larr; Back to list</a>
+</p>
+
+<h1 class="text-3xl font-bold text-gray-900 mb-6">Musical Work Details</h1>
+
+@if (store.activeMusicalWork(); as activeMusicalWork) {
+<app-musical-work-card [work]="activeMusicalWork">
+</app-musical-work-card>
+}
