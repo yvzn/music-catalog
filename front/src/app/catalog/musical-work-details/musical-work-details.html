@@ -6,5 +6,8 @@
 
 @if (store.activeMusicalWork(); as activeMusicalWork) {
 <app-musical-work-card [work]="activeMusicalWork">
+  <a [routerLink]="['/musical-works', activeMusicalWork.id, 'edit']" class="text-gray-700 underline">
+    Edit
+  </a>
 </app-musical-work-card>
 }

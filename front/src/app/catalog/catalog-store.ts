@@ -1,6 +1,6 @@
 import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
 import { MusicalWork } from './musical-work';
-import { computed, inject, Injectable } from '@angular/core';
+import { computed, inject } from '@angular/core';
 import { CatalogService } from './catalog-service';
 
 type CatalogSearchState = {
@@ -35,6 +35,14 @@ export const CatalogStore = signalStore(
 
     setActiveMusicalWork(id?: MusicalWork['id']): void {
       patchState(store, { activeMusicalWorkId: id });
+    },
+
+    async updateMusicalWork(work: MusicalWork): Promise<void> {
+      patchState(store, { isLoading: true });
+      await catalogService.update(work);
+
+      const musicalWorks = await catalogService.getAll();
+      patchState(store, { musicalWorks, isLoading: false });
     }
   })
   ));
