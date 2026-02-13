@@ -33,8 +33,13 @@ export const CatalogStore = signalStore(
       patchState(store, { musicalWorks, isLoading: false });
     },
 
-    setActiveMusicalWork(id?: MusicalWork['id']): void {
-      patchState(store, { activeMusicalWorkId: id });
+    async setActiveMusicalWork(id?: MusicalWork['id']): Promise<void> {
+      let musicalWorks = store.musicalWorks();
+      if (musicalWorks.length === 0) {
+        musicalWorks = await catalogService.getAll();
+      }
+
+      patchState(store, {musicalWorks, activeMusicalWorkId: id });
     },
 
     async updateMusicalWork(work: MusicalWork): Promise<void> {
