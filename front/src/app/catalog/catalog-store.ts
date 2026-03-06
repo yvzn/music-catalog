@@ -7,14 +7,12 @@ type CatalogSearchState = {
   isLoading: boolean;
   musicalWorks: MusicalWork[];
   activeMusicalWorkId: MusicalWork['id'] | undefined;
-  editingMusicalWork: MusicalWork | undefined;
 };
 
 const initialState: CatalogSearchState = {
   isLoading: false,
   musicalWorks: [],
   activeMusicalWorkId: undefined,
-  editingMusicalWork: undefined,
 };
 
 export const CatalogStore = signalStore(
@@ -37,9 +35,11 @@ export const CatalogStore = signalStore(
       let musicalWorks = store.musicalWorks();
       if (musicalWorks.length === 0) {
         musicalWorks = await catalogService.getAll();
+        patchState(store, { musicalWorks, activeMusicalWorkId: id });
       }
-
-      patchState(store, {musicalWorks, activeMusicalWorkId: id });
+      else {
+        patchState(store, { activeMusicalWorkId: id });
+      }
     },
 
     async updateMusicalWork(work: MusicalWork): Promise<void> {
